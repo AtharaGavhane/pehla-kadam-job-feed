@@ -1,0 +1,4 @@
+﻿- **What broke:** `normalize_city` missed capitalized aliases (`Bangalore`) via case-sensitive lookup; `min_years` returned `nums[-1]` (max years) instead of `min(...)`; `dedupe` missed uppercase duplicates and URLs with `?utm_source=feed`.
+- **What I changed:** Lowercased the alias lookup key in `normalize_city`; changed `min_years` to return `min(int(n) for n in nums)`; normalized case and stripped URL query params in `dedupe`.
+- **Extension:** Added `search(jobs, city=None, role_contains=None, fresher_only=True)` sorted newest first by `posted_on`, and served `GET /jobs?city=...&q=...` via Flask (`app.py`).
+- **What I threw away:** Skipped pagination, fuzzy/typo matching, company-name search, and a frontend UI to stay within the 60–90 minute window and keep logic clean for live edits.
